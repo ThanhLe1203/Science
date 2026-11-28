@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lớp học tương tác dành cho học sinh tiểu học.">
+<title>Trạm Khám Phá</title>
+<link rel="stylesheet" href="styles/main.css">
+<script defer src="scripts/celestial-data.js"></script>
+<script defer src="scripts/orbit-model.js"></script>
+<script defer src="scripts/solar-3d.js"></script>
+<script defer src="scripts/science-lessons.js"></script>
+<script defer src="scripts/app.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#trang-chu"><span aria-hidden="true">✦</span>Trạm Khám Phá</a><nav aria-label="Môn học"><a href="#khoa-hoc">Khoa học</a><a href="#tieng-anh">Tiếng Anh</a></nav></div></header>
+<main>
+<section id="trang-chu">
+<div class="hero"><div class="globe" aria-hidden="true"></div><div class="kicker">Lớp học tiểu học</div><h1>Trạm Khám Phá</h1><p>Chọn môn học để bắt đầu.</p></div>
+<div class="cards"><a class="card" href="#khoa-hoc"><span class="icon" aria-hidden="true">🪐</span><h2>Khoa học</h2><p>Bay qua tám hành tinh và tìm hiểu vì sao có ngày và đêm.</p></a><a class="card" href="#tieng-anh"><span class="icon" aria-hidden="true">🔤</span><h2>Tiếng Anh</h2><p>Làm quen với những từ tiếng Anh về vũ trụ.</p></a></div>
+</section>
+<section id="khoa-hoc" hidden>
+<a class="back" href="#trang-chu">Trang chủ</a>
+<h1>Khoa học</h1>
+<div class="cards"><a class="card" href="#he-mat-troi"><span class="icon" aria-hidden="true">🪐</span><h2>Khám phá hệ Mặt Trời</h2><p>Chọn một hành tinh hoặc Mặt Trời để xem thông tin.</p></a><a class="card" href="#mat-troi-mat-trang-trai-dat"><span class="icon" aria-hidden="true">🌍</span><h2>Khám phá Mặt Trời, Mặt Trăng và Trái Đất</h2><p>Quan sát Mặt Trăng quay quanh Trái Đất và tìm hiểu vì sao có ngày và đêm.</p></a></div>
+</section>
+<section id="he-mat-troi" hidden>
+<a class="back" href="#khoa-hoc">Về Khoa học</a>
+<div class="lesson-head"><div><h1>Khám phá hệ Mặt Trời</h1><p>Chọn một thiên thể trong mô hình hoặc trong danh sách.</p></div><div class="controls"><button type="button" data-pause></button></div></div>
+<div class="lab solar-lab"><aside class="panel"><h2>Hệ Mặt Trời</h2><div class="body-list"></div></aside><div>
+<div class="space solar-3d" role="group" aria-label="Mô hình 3D của hệ Mặt Trời"></div>
+<div class="controls view-controls" role="group" aria-label="Điều khiển góc nhìn">
+<button type="button" data-view="tilt-up">Nghiêng lên</button><button type="button" data-view="tilt-down">Nghiêng xuống</button><button type="button" data-view="reset">Đặt lại góc nhìn</button>
+</div>
+<p class="caption">Kéo mô hình để xoay góc nhìn. Kích thước, khoảng cách và tốc độ được điều chỉnh để dễ quan sát.</p></div></div>
+<dialog class="panel body-details" aria-label="Thông tin thiên thể">
+ <article class="info"></article>
+ <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+</dialog>
+</section>
+<section id="mat-troi-mat-trang-trai-dat" hidden>
+<a class="back" href="#khoa-hoc">Về Khoa học</a>
+<div class="lesson-head"><div><h1>Mặt Trời, Mặt Trăng và Trái Đất</h1><p>Quan sát Trái Đất quay quanh Mặt Trời và Mặt Trăng đi cùng Trái Đất.</p></div><div class="controls"><button type="button" data-pause></button></div></div>
+<div class="lab"><aside class="panel"><h2>Ba thiên thể</h2><div class="body-list"></div></aside><div><div class="space" aria-label="Mô hình Mặt Trăng quay quanh Trái Đất khi Trái Đất quay quanh Mặt Trời"></div><p class="caption">Kích thước, khoảng cách và tốc độ được điều chỉnh để dễ quan sát.</p></div><article class="panel info" aria-live="polite" aria-atomic="true"></article></div>
+<div class="cards"><article class="panel"><h2>Vì sao có ngày và đêm?</h2><p>Trái Đất tự quay quanh trục khoảng một vòng mỗi ngày. Nơi hướng về phía Mặt Trời có ban ngày, còn nơi quay ra xa Mặt Trời có ban đêm.</p></article><article class="panel"><h2>Vì sao hình dạng Mặt Trăng thay đổi?</h2><p>Mặt Trời chiếu sáng một nửa Mặt Trăng. Khi Mặt Trăng đi quanh Trái Đất, từ chỗ chúng ta sẽ nhìn thấy phần được chiếu sáng nhiều hoặc ít hơn.</p></article></div>
+<div class="panel note quiz"><h2>Câu hỏi nhanh</h2><p>Thiên thể nào là vệ tinh tự nhiên của Trái Đất?</p><button type="button" data-feedback="Hãy thử lại. Mặt Trời là ngôi sao ở trung tâm hệ Mặt Trời.">Mặt Trời</button><button type="button" data-feedback="Đúng rồi! Mặt Trăng quay quanh Trái Đất.">Mặt Trăng</button><p class="feedback" role="status"></p></div>
+</section>
+<section id="tieng-anh" hidden>
+<a class="back" href="#trang-chu">Trang chủ</a>
+<div class="kicker">Tiếng Anh</div><h1>Từ vựng về vũ trụ</h1>
+<div class="cards words">
+<article class="panel"><span class="icon" aria-hidden="true">☀️</span><strong lang="en">Sun</strong><p>Mặt Trời</p></article>
+<article class="panel"><span class="icon" aria-hidden="true">🌙</span><strong lang="en">Moon</strong><p>Mặt Trăng</p></article>
+<article class="panel"><span class="icon" aria-hidden="true">🌍</span><strong lang="en">Earth</strong><p>Trái Đất</p></article>
+</div>
+<div class="panel note quiz"><h2>Câu hỏi nhanh</h2><p>Từ nào có nghĩa là “Mặt Trăng”?</p><button type="button" lang="en" data-feedback="Hãy thử lại. Sun nghĩa là Mặt Trời.">Sun</button><button type="button" lang="en" data-feedback="Đúng rồi! Moon nghĩa là Mặt Trăng.">Moon</button><button type="button" lang="en" data-feedback="Hãy thử lại. Earth nghĩa là Trái Đất.">Earth</button><p class="feedback" role="status"></p></div>
+</section>
+</main>
+</body>
+</html>
