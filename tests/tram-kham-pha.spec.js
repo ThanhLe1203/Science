@@ -30,6 +30,39 @@ test('Trang chủ mở hai bài Khoa học và bài Tiếng Anh', async ({ page 
   });
 });
 
+test('NAV-01 — Mở hai bài từ danh mục Khoa học', async ({ page }) => {
+  const content = page.getByRole('main');
+  const scienceHeading = content.getByRole('heading', { level: 1, name: 'Khoa học', exact: true });
+  const backToScience = content.getByRole('link', { name: 'Về Khoa học', exact: true });
+
+  await test.step("Vào danh mục Khoa học từ trang chủ", async () => {
+    await page.goto(homeUrl);
+    await content.getByRole('link', { name: /Khoa học/ }).click();
+    await expect(scienceHeading).toBeVisible();
+  });
+
+  await test.step("Mở bài Hệ Mặt Trời 3D rồi về Khoa học", async () => {
+    await content.getByRole('link', { name: /Khám phá hệ Mặt Trời/ }).click();
+    await expect(content.getByRole('heading', { level: 1, name: 'Khám phá hệ Mặt Trời', exact: true })).toBeVisible();
+    await expect(content.getByRole('group', { name: 'Mô hình 3D của hệ Mặt Trời' })).toBeVisible();
+    await backToScience.click();
+    await expect(scienceHeading).toBeVisible();
+  });
+
+  await test.step("Mở bài Mặt Trời, Mặt Trăng và Trái Đất rồi về Khoa học", async () => {
+    await content.getByRole('link', { name: /Khám phá Mặt Trời, Mặt Trăng và Trái Đất/ }).click();
+    await expect(content.getByRole('heading', { level: 1, name: 'Mặt Trời, Mặt Trăng và Trái Đất', exact: true })).toBeVisible();
+    await expect(content.getByLabel('Mô hình Mặt Trăng quay quanh Trái Đất khi Trái Đất quay quanh Mặt Trời')).toBeVisible();
+    await backToScience.click();
+    await expect(scienceHeading).toBeVisible();
+  });
+
+  await test.step("Quay lại trang chủ từ danh mục Khoa học", async () => {
+    await content.getByRole('link', { name: 'Trang chủ', exact: true }).click();
+    await expect(content.getByRole('heading', { level: 1, name: 'Trạm Khám Phá', exact: true })).toBeVisible();
+  });
+});
+
 test.describe('Hệ Mặt Trời 3D', () => {
   test.beforeEach(async ({ page }) => {
     await test.step("Mở mô hình 3D và tạm dừng quỹ đạo", async () => {
