@@ -2,7 +2,6 @@
   "name": "tram-kham-pha",
   "private": true,
   "scripts": {
-    "test:bddgen": "bddgen",
     "test": "bddgen && playwright test",
     "test:ui": "bddgen && playwright test --ui",
     "test:gui": "bddgen --config playwright.gui.config.js && playwright test --config playwright.gui.config.js"

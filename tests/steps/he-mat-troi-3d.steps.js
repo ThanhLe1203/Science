@@ -1,10 +1,10 @@
 const { expect } = require('@playwright/test');
 const { createBdd, test: base } = require('playwright-bdd');
-const homeUrl = require('../home-url');
+const homeUrl = require('./home-url');
 
 const test = base.extend({
   orbitView: async ({}, use) => {
-    await use({ initialEarthStyle: null });
+    await use({});
   },
 });
 
@@ -12,9 +12,11 @@ module.exports = { test };
 
 const { Given, When, Then } = createBdd(test);
 const model = page => page.getByRole('group', { name: 'Mô hình 3D của hệ Mặt Trời' });
-const earth = page => model(page).getByRole('button', { name: 'Trái Đất', exact: true });
+const list = page => page.getByRole('complementary');
+const dialog = page => page.getByRole('dialog');
 const sun = page => model(page).getByRole('button', { name: 'Mặt Trời', exact: true });
-const saturn = page => page.getByRole('complementary').getByRole('button', { name: 'Sao Thổ', exact: true });
+const saturn = page => list(page).getByRole('button', { name: 'Sao Thổ', exact: true });
+const earth = page => model(page).getByRole('button', { name: 'Trái Đất', exact: true });
 
 Given('mô hình 3D được mở với quỹ đạo tạm dừng', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -24,11 +26,11 @@ Given('mô hình 3D được mở với quỹ đạo tạm dừng', async ({ pag
 
 Then('mô hình và danh sách mỗi nơi có {int} thiên thể', async ({ page }, count) => {
   await expect(model(page).getByRole('button')).toHaveCount(count);
-  await expect(page.getByRole('complementary').getByRole('button')).toHaveCount(count);
+  await expect(list(page).getByRole('button')).toHaveCount(count);
 });
 
 Then('hộp thoại thông tin được ẩn', async ({ page }) => {
-  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(dialog(page)).toBeHidden();
 });
 
 When('chọn Mặt Trời trên mô hình', async ({ page }) => {
@@ -36,11 +38,11 @@ When('chọn Mặt Trời trên mô hình', async ({ page }) => {
 });
 
 Then('hộp thoại hiển thị tiêu đề Mặt Trời', async ({ page }) => {
-  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Mặt Trời', exact: true })).toBeVisible();
+  await expect(dialog(page).getByRole('heading', { name: 'Mặt Trời', exact: true })).toBeVisible();
 });
 
 When('đóng thông tin bằng nút Đóng', async ({ page }) => {
-  await page.getByRole('dialog').getByRole('button', { name: 'Đóng' }).click();
+  await dialog(page).getByRole('button', { name: 'Đóng' }).click();
 });
 
 Then('tiêu điểm trở về Mặt Trời trên mô hình', async ({ page }) => {
@@ -52,9 +54,8 @@ When('chọn Sao Thổ trong danh sách', async ({ page }) => {
 });
 
 Then('hộp thoại hiển thị tiêu đề Sao Thổ và nội dung {string}', async ({ page }, period) => {
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('heading', { name: 'Sao Thổ' })).toBeVisible();
-  await expect(dialog).toContainText(period);
+  await expect(dialog(page).getByRole('heading', { name: 'Sao Thổ' })).toBeVisible();
+  await expect(dialog(page)).toContainText(period);
 });
 
 When('đóng thông tin bằng phím Escape', async ({ page }) => {
@@ -66,7 +67,7 @@ Then('tiêu điểm trở về Sao Thổ trong danh sách', async ({ page }) => 
 });
 
 Given('vị trí hiển thị ban đầu của Trái Đất được ghi lại', async ({ page, orbitView }) => {
-  orbitView.initialEarthStyle = await earth(page).getAttribute('style');
+  orbitView.initial = await earth(page).getAttribute('style');
 });
 
 When('kéo chuột để xoay mô hình', async ({ page }) => {
@@ -81,7 +82,7 @@ When('kéo chuột để xoay mô hình', async ({ page }) => {
 });
 
 Then('vị trí hiển thị của Trái Đất khác ban đầu', async ({ page, orbitView }) => {
-  await expect(earth(page)).not.toHaveAttribute('style', orbitView.initialEarthStyle);
+  await expect(earth(page)).not.toHaveAttribute('style', orbitView.initial);
 });
 
 When('đặt lại góc nhìn', async ({ page }) => {
@@ -89,7 +90,7 @@ When('đặt lại góc nhìn', async ({ page }) => {
 });
 
 Then('vị trí hiển thị của Trái Đất trở về ban đầu', async ({ page, orbitView }) => {
-  await expect(earth(page)).toHaveAttribute('style', orbitView.initialEarthStyle);
+  await expect(earth(page)).toHaveAttribute('style', orbitView.initial);
 });
 
 When('nghiêng góc nhìn lên', async ({ page }) => {
@@ -105,21 +106,21 @@ When('tạm dừng chuyển động quỹ đạo', async ({ page }) => {
 });
 
 Then('tọa độ ngang của Trái Đất giữ nguyên sau {int} khung hình', async ({ page }, frames) => {
-  const [before, after] = await earth(page).evaluate(async (element, frames) => {
+  const pausedPositions = await earth(page).evaluate(async (element, frames) => {
     const before = element.style.left;
     for (let frame = 0; frame < frames; frame++) await new Promise(requestAnimationFrame);
     return [before, element.style.left];
   }, frames);
-  expect(after).toBe(before);
+  expect(pausedPositions[1]).toBe(pausedPositions[0]);
 });
 
 When('thu màn hình về {int} x {int}', async ({ page }, width, height) => {
   await page.setViewportSize({ width, height });
 });
 
-Then('mô hình nằm dưới danh sách và mép phải không vượt quá {int} px', async ({ page }, width) => {
-  const list = await page.getByRole('complementary').boundingBox();
-  const bounds = await model(page).boundingBox();
-  expect(bounds.y).toBeGreaterThanOrEqual(list.y + list.height);
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+Then('mô hình nằm dưới danh sách và mép phải không vượt quá {int} px', async ({ page }, maxWidth) => {
+  const listBounds = await list(page).boundingBox();
+  const modelBounds = await model(page).boundingBox();
+  expect(modelBounds.y).toBeGreaterThanOrEqual(listBounds.y + listBounds.height);
+  expect(modelBounds.x + modelBounds.width).toBeLessThanOrEqual(maxWidth);
 });

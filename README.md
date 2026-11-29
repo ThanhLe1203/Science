@@ -1,21 +1,15 @@
 # Science
 
-## Kiểm thử Playwright BDD
+## Playwright BDD tests
 
-Các kịch bản Gherkin nằm trong `tests/features`. Định nghĩa các bước JavaScript nằm trong `tests/steps`.
+Install dependencies with `npm ci` and provision Chromium with `npx playwright install chromium`.
 
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-| Lệnh | Chức năng |
+| Command | Purpose |
 | --- | --- |
-| `npm run test:bddgen` | Sinh test Playwright trong `.features-gen` |
-| `npm test -- --list` | Liệt kê các kịch bản |
-| `npm test -- --grep @NAV-01` | Chạy kịch bản NAV-01 |
-| `npm run test:ui` | Mở Playwright UI |
-| `npm run test:gui` | Chạy với trình duyệt hiển thị và thao tác chậm |
+| `npm test` | Generate and run all BDD scenarios |
+| `npm test -- --list` | Generate and list all scenarios |
+| `npm test -- --grep @NAV-01` | Run the science navigation scenario |
+| `npm run test:ui` | Generate scenarios and open Playwright UI Mode |
+| `npm run test:gui` | Generate scenarios and run in headed Chromium with slow motion |
 
-Các lệnh chạy test tự sinh lại test Playwright. Đặt biến môi trường `PLAYWRIGHT_CHANNEL` thành `msedge` hoặc `chrome` để dùng trình duyệt đã cài tương ứng.
+Edit Vietnamese Gherkin in `tests/features/` and CommonJS step definitions in `tests/steps/`. Rerun generation after changing features or step definitions during an open UI session. If CI calls Playwright directly, run `npx bddgen` before `npx playwright test`. The generated `.features-gen/` directory is ignored by Git.

@@ -1,13 +1,11 @@
 const { defineConfig } = require('@playwright/test');
 const { defineBddConfig } = require('playwright-bdd');
 
-const testDir = defineBddConfig({
-  features: 'tests/features/**/*.feature',
-  steps: 'tests/steps/**/*.steps.js',
-});
-
 module.exports = defineConfig({
-  testDir,
+  testDir: defineBddConfig({
+    features: 'tests/features/**/*.feature',
+    steps: 'tests/steps/**/*.steps.js',
+  }),
   use: {
     browserName: 'chromium',
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
